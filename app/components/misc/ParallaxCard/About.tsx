@@ -117,7 +117,7 @@ export default function About() {
         <div className="text-white w-[100%] absolute bottom-[3%] flex flex-col items-center">
           <div className="flex flex-row items-center gap-x-[4px]">
             <MapPin size={18} />
-            <span className="font-medium text-[1.2rem]">Vancouver,</span>
+            <span className="font-medium text-[1.2rem]">Vancouver</span>
           </div>
           <span className={`font-light opacity-[0.65]`}>
             Beautiful British Columbia

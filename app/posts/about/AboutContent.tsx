@@ -28,8 +28,8 @@ export const AboutContent: PostData[] = [
       //   </span>
       // </p>,
       <div key={2} className="--text-dim">
-        I&rsquo;m joining Notion's SF HQ this winter as a software engineer
-        intern.
+        I&rsquo;m joining Notion&rsquo;s SF HQ this winter as a software
+        engineer intern.
       </div>,
     ],
     anchor: "wiki.com/Waiting_for_Godot",
