@@ -8,6 +8,8 @@ import { ReactElement, useEffect, useRef, useState } from "react";
 import { useMusicPlayer } from "../../context/MusicPlayerContext";
 import { Upload } from "lucide-react";
 
+const FLOATING_TOP_PERCENT = 8;
+
 let duckAudio: HTMLAudioElement | undefined;
 let acnhAudio: HTMLAudioElement | undefined;
 let yhxAudio: HTMLAudioElement | undefined;
@@ -65,6 +67,30 @@ export default function MusicPlayer() {
   });
 
   const dragContext = useDragContext();
+  const playerSlotRef = useRef<HTMLDivElement>(null);
+  const [isSlotAboveFloatingPosition, setIsSlotAboveFloatingPosition] =
+    useState(false);
+
+  useEffect(() => {
+    const playerSlot = playerSlotRef.current;
+    if (!playerSlot) return;
+
+    const updatePosition = () => {
+      const floatingTop = (window.innerHeight * FLOATING_TOP_PERCENT) / 100;
+      setIsSlotAboveFloatingPosition(
+        playerSlot.getBoundingClientRect().top < floatingTop
+      );
+    };
+
+    updatePosition();
+    window.addEventListener("scroll", updatePosition, { passive: true });
+    window.addEventListener("resize", updatePosition);
+
+    return () => {
+      window.removeEventListener("scroll", updatePosition);
+      window.removeEventListener("resize", updatePosition);
+    };
+  }, []);
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [buttonChild, setButtonChild] = useState(
@@ -127,6 +153,8 @@ export default function MusicPlayer() {
   }
 
   const { currentChildId, parent, draggables, isDragging } = dragContext;
+  const isFloating =
+    showPlayer || (currentChildId !== null && isSlotAboveFloatingPosition);
 
   const handlePlay = () => {
     setIsPlaying(true);
@@ -311,12 +339,14 @@ export default function MusicPlayer() {
     }
   };
 
-  return (
+  const player = (
     <motion.div
       layoutId="music-player"
+      transition={{ layout: { type: "spring", duration: 0.24, bounce: 0.18 } }}
       ref={setNodeRef}
+      style={isFloating ? { top: `${FLOATING_TOP_PERCENT}%` } : undefined}
       className={`${
-        showPlayer && "fixed top-[8%] right-[2.4vw]"
+        isFloating ? "fixed right-[2.4vw]" : ""
       } element0 max-w-[380px] w-[100%] justify-between px-[0.75em] py-[0.5em] flex items-center rounded-[23px]`}
     >
       <div
@@ -343,5 +373,11 @@ export default function MusicPlayer() {
         {buttonChild}
       </button>
     </motion.div>
+  );
+
+  return (
+    <div ref={playerSlotRef} className="w-full">
+      {player}
+    </div>
   );
 }

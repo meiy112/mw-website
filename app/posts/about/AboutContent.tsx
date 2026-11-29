@@ -4,13 +4,13 @@ import "../posts.css";
 export const AboutContent: PostData[] = [
   {
     isPinned: true,
-    date: "January 18, 2025",
+    date: "November 18, 2026",
     title: "Hello World!",
     typeOf: ["About Me"],
     body: [
       <div key={0}>
-        I&#39;m a CS student with a computer. More importantly, I&#39;m
-        passionate about ducks and can name all 1025 pokemon from memory.
+        I&#39;m a CS student with a computer and a passion for ducks. More
+        importantly, I can name all 1025 pokemon from memory.
       </div>,
       // <p key={1}>
       //   <span className="opacity-[0.5]">Check out </span>
@@ -28,8 +28,8 @@ export const AboutContent: PostData[] = [
       //   </span>
       // </p>,
       <div key={2} className="--text-dim">
-        I&rsquo;m joining Gumloop &#40;YC W24&#41; in SF this summer as a
-        software engineer intern.
+        I&rsquo;m joining Notion's SF HQ this winter as a software engineer
+        intern.
       </div>,
     ],
     anchor: "wiki.com/Waiting_for_Godot",
