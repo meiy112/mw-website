@@ -75,7 +75,6 @@ const Footer = () => {
   };
 
   const { currentPage } = usePageContext();
-  console.log("currentPage", currentPage);
 
   if (currentPage === "Stack") {
     return null;
