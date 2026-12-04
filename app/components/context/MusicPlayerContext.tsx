@@ -4,7 +4,6 @@ import {
   RefObject,
   SetStateAction,
   useContext,
-  useEffect,
   useRef,
   useState,
 } from "react";
@@ -33,10 +32,6 @@ export function MusicPlayerProvider({ children }: { children: any }) {
 
   const { isFullyVisible, recalculateVisibility } =
     useIsFullyVisible(elementRef);
-
-  useEffect(() => {
-    console.log("fully visible:", isFullyVisible);
-  }, [isFullyVisible]);
 
   return (
     <MusicPlayerContext.Provider

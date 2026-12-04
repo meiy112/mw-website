@@ -55,7 +55,7 @@ export default function Post({
           src="/pfp-small.webp"
           className="rounded-[50%] w-[3em] h-[3em] gap-x-[0.5em]"
         />
-        <div className="flex flex-col gap-y-[0.5em]">
+        <div className="flex min-w-0 flex-1 flex-col gap-y-[0.5em]">
           <Header date={date} />
           <Title title={title} typeOf={typeOf} />
           <Body body={body} />
@@ -68,7 +68,7 @@ export default function Post({
                 onClick={() => onClick(image, link, anchor)}
                 layoutId={`image-modal-${image}`}
               >
-                <div className={`${s.image} w-[100%]`}>
+                <div className={`${s.image} absolute inset-0`}>
                   <ImageLoader
                     imageUrl={image}
                     blurhash={imageHash}

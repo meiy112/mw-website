@@ -1,7 +1,7 @@
 import { usePageContext } from "../../context/PageProvider";
+import Tooltip from "@mui/material/Tooltip";
 import { motion } from "framer-motion";
 import s from "./NavBar.module.css";
-import { useState } from "react";
 
 export default function NavBar() {
   const { currentPage, setCurrentPage } = usePageContext();
@@ -102,7 +102,7 @@ export default function NavBar() {
   ];
 
   return (
-    <div className="relative text-white flex z-[18] my-[1em]" id="navbar">
+    <div className="relative text-white flex z-[18] my-[1em] scroll-mt-[4.5rem]" id="navbar">
       <div className={`${s.navContainer}`}>
         {buttonData.map((button, index) => (
           <div
@@ -133,40 +133,40 @@ function NavButton({
   onClick: () => void;
   currentPage: string;
 }) {
-  const [hoveredButton, setHoveredButton] = useState<string | null>(null);
-
-  const handleMouseEnter = (title: string) => {
-    setHoveredButton(title);
-  };
-
-  const handleMouseLeave = () => {
-    setHoveredButton(null);
-  };
-
   return (
-    <motion.button
-      onClick={onClick}
-      className={`${s.navButton} ${currentPage === title && s.activeButton}`}
-      aria-current={currentPage === title ? "page" : undefined}
-      animate={{
-        padding: currentPage === title ? "1.4em" : "1em",
-        bottom: currentPage === title ? "0.5em" : "0em",
+    <Tooltip
+      title={title}
+      placement="top"
+      enterDelay={0}
+      disableInteractive
+      disableTouchListener
+      slotProps={{
+        popper: { style: { zIndex: 22 } },
+        tooltip: {
+          className: "element1",
+          sx: {
+            backgroundColor: "transparent",
+            borderRadius: "0.5em",
+            fontFamily: "inherit",
+            fontSize: "0.95rem",
+            fontWeight: "normal",
+            padding: "0.1em 0.6em",
+          },
+        },
       }}
-      transition={{ duration: 0.2 }}
-      onMouseEnter={() => handleMouseEnter(title)}
-      onMouseLeave={handleMouseLeave}
     >
-      {icon}
-      {hoveredButton === title && (
-        <motion.div
-          className="absolute text-[0.95rem] top-[-2.5em] element1 rounded-[0.5em] flex items-center justify-center px-[0.6em] py-[0.1em]"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-        >
-          {title}
-        </motion.div>
-      )}
-    </motion.button>
+      <motion.button
+        onClick={onClick}
+        className={`${s.navButton} ${currentPage === title && s.activeButton}`}
+        aria-current={currentPage === title ? "page" : undefined}
+        animate={{
+          padding: currentPage === title ? "1.4em" : "1em",
+          bottom: currentPage === title ? "0.5em" : "0em",
+        }}
+        transition={{ duration: 0.2 }}
+      >
+        {icon}
+      </motion.button>
+    </Tooltip>
   );
 }

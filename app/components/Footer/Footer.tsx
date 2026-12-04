@@ -75,7 +75,6 @@ const Footer = () => {
   };
 
   const { currentPage } = usePageContext();
-  console.log("currentPage", currentPage);
 
   if (currentPage === "Stack") {
     return null;
@@ -125,7 +124,7 @@ const Footer = () => {
         </div>
         <div className="flex flex-col z-[2] gap-y-[0.3em] mt-[0.5em]">
           <div className="flex items-center gap-x-[0.3em] text-[1rem]">
-            <Copyright size={16} /> <span>2025 Maggie Weng.</span>
+            <Copyright size={16} /> <span>2026 Maggie Weng.</span>
           </div>
           <div className="opacity-[0.65] text-[0.9rem] font-light items-end justify-between flex flex-wrap">
             <span className="mr-[1em]">

@@ -1,45 +1,41 @@
-import { fetchWeeklyCodingTime } from "@/app/utility/wakatimeService";
+import {
+  fetchWeeklyCodingTime,
+  type CodingDay,
+} from "@/app/utility/wakatimeService";
+import { format, subDays } from "date-fns";
 import s from "./Footer.module.css";
 import { useEffect, useState } from "react";
 import { Area, AreaChart, CartesianGrid, Tooltip, XAxis } from "recharts";
 
 const CodingHours = () => {
-  const [codingHours, setCodingHours] = useState<
-    { hours: number; minutes: number; day: string }[]
-  >([]);
-
-  const getCodingHours = async () => {
-    const res = await fetchWeeklyCodingTime();
-    return res;
-  };
+  const [codingHours, setCodingHours] = useState<CodingDay[] | null>();
 
   useEffect(() => {
-    const fetchData = async () => {
-      const res = await getCodingHours();
-      setCodingHours(res);
-    };
-
-    fetchData();
+    void fetchWeeklyCodingTime().then(setCodingHours);
   }, []);
 
-  const chartData = codingHours
-    .slice()
-    .reverse()
-    .map((item) => ({
-      Day: item.day,
-      Minutes: item.minutes + item.hours * 60,
-    }));
+  const isLoading = codingHours === undefined;
+  const todayMinutes = codingHours?.[codingHours.length - 1]?.minutes;
+  const isUnavailable = !isLoading && todayMinutes == null;
+  const displayedMinutes = todayMinutes ?? 0;
+  const today = new Date();
+  const chartData = isUnavailable
+    ? Array.from({ length: 7 }, (_, index) => ({
+        Day: format(subDays(today, 6 - index), "EEE"),
+        Minutes: 0,
+      }))
+    : codingHours?.map(({ day, minutes }) => ({ Day: day, Minutes: minutes })) ?? [];
 
   return (
     <div className={`${s.border} pt-[1.2em] px-[1.8em] pb-[1.5em]`}>
-      <div className={`${s.header}`}>Today&apos;s Coding Hours &nbsp;</div>
-      {codingHours.length > 0 ? (
-        <div className={s.dailyTime}>
-          {codingHours[0].hours} hr {codingHours[0].minutes} min
-        </div>
-      ) : (
-        "Loading..."
-      )}
+      <div className={s.header}>
+        {isUnavailable ? "Coding hours unavailable" : "Today's Coding Hours"}
+      </div>
+      <div className={s.dailyTime}>
+        {isLoading
+          ? "Loading..."
+          : `${Math.floor(displayedMinutes / 60)} hr ${displayedMinutes % 60} min`}
+      </div>
       <div className="mb-[-1.5em] mt-[1em]">
         <AreaChart
           accessibilityLayer
