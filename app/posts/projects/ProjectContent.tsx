@@ -7,8 +7,10 @@ import { PantryPlanner } from "./PantryPlanner";
 import { OldWebsite } from "./OldWebsite";
 import { Floowbox } from "./Floowbox";
 import { Pictoloom } from "./Pictoloom";
+import { WardrobeConcept } from "./WardrobeConcept";
 
 export const ProjectContent: PostData[] = [
+  WardrobeConcept,
   Pictoloom,
   Floowbox,
   GCodePathfinder,

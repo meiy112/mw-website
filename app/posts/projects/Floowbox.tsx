@@ -14,7 +14,7 @@ export const Floowbox: PostData = {
       </span>
       <span>Next.js, Flask, and React Flow</span>{" "}
       <span className="--text-dim">
-        in just 24 hours (well, 23, thanks to daylight savings) during the cmd-f
+        in just 24 hours (*23 hours thanks to daylight savings) during the cmd-f
         hackathon. It features integration with models from
       </span>
       <span> OpenAI, Gemini, Hugging Face and Cloudflare. </span>
