@@ -102,7 +102,7 @@ export default function NavBar() {
   ];
 
   return (
-    <div className="relative text-white flex z-[18] my-[1em]" id="navbar">
+    <div className="relative text-white flex z-[18] my-[1em] scroll-mt-[4.5rem]" id="navbar">
       <div className={`${s.navContainer}`}>
         {buttonData.map((button, index) => (
           <div
