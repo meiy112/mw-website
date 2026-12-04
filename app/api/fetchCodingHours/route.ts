@@ -51,7 +51,7 @@ export async function GET() {
       }
     }
 
-    const data = [...totals.entries()]
+    const data = Array.from(totals.entries())
       .sort(([first], [second]) => first.localeCompare(second))
       .slice(-7)
       .map(([date, seconds]) => ({ date, seconds }));
