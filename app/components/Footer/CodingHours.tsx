@@ -2,6 +2,7 @@ import {
   fetchWeeklyCodingTime,
   type CodingDay,
 } from "@/app/utility/wakatimeService";
+import { format, subDays } from "date-fns";
 import s from "./Footer.module.css";
 import { useEffect, useState } from "react";
 import { Area, AreaChart, CartesianGrid, Tooltip, XAxis } from "recharts";
@@ -13,20 +14,27 @@ const CodingHours = () => {
     void fetchWeeklyCodingTime().then(setCodingHours);
   }, []);
 
+  const isLoading = codingHours === undefined;
   const todayMinutes = codingHours?.[codingHours.length - 1]?.minutes;
-  const chartData =
-    codingHours?.map(({ day, minutes }) => ({ Day: day, Minutes: minutes })) ??
-    [];
+  const isUnavailable = !isLoading && todayMinutes == null;
+  const displayedMinutes = todayMinutes ?? 0;
+  const today = new Date();
+  const chartData = isUnavailable
+    ? Array.from({ length: 7 }, (_, index) => ({
+        Day: format(subDays(today, 6 - index), "EEE"),
+        Minutes: 0,
+      }))
+    : codingHours?.map(({ day, minutes }) => ({ Day: day, Minutes: minutes })) ?? [];
 
   return (
     <div className={`${s.border} pt-[1.2em] px-[1.8em] pb-[1.5em]`}>
-      <div className={`${s.header}`}>Today&apos;s Coding Hours &nbsp;</div>
+      <div className={s.header}>
+        {isUnavailable ? "Coding hours unavailable" : "Today's Coding Hours"}
+      </div>
       <div className={s.dailyTime}>
-        {todayMinutes != null
-          ? `${Math.floor(todayMinutes / 60)} hr ${todayMinutes % 60} min`
-          : codingHours === undefined
+        {isLoading
           ? "Loading..."
-          : "Coding hours unavailable"}
+          : `${Math.floor(displayedMinutes / 60)} hr ${displayedMinutes % 60} min`}
       </div>
       <div className="mb-[-1.5em] mt-[1em]">
         <AreaChart
