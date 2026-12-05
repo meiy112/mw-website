@@ -8,9 +8,11 @@ import { OldWebsite } from "./OldWebsite";
 import { Floowbox } from "./Floowbox";
 import { Pictoloom } from "./Pictoloom";
 import { WardrobeConcept } from "./WardrobeConcept";
+import { GumloopWebsite } from "./GumloopWebsite";
 
 export const ProjectContent: PostData[] = [
   WardrobeConcept,
+  GumloopWebsite,
   Pictoloom,
   Floowbox,
   GCodePathfinder,

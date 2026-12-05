@@ -38,12 +38,29 @@ export interface Video extends Content {
   description: string;
 }
 
+type PostMediaAsset = {
+  src: string;
+  width: number;
+  height: number;
+};
+
+export type PostVideo = PostMediaAsset & {
+  type: "video";
+  poster: string;
+  fallbackSrc?: string;
+};
+
+export type PostMedia =
+  | (PostMediaAsset & { type: "image"; blurhash: string })
+  | PostVideo;
+
 export interface PostData {
   isPinned: boolean;
   date: string;
   title: string;
   typeOf: string[];
   body: React.ReactNode[];
+  media?: PostMedia;
   image?: string;
   anchor: string;
   link?: string;
