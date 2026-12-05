@@ -9,7 +9,7 @@ import ProfilePicture from "../ProfilePicture/ProfilePicture";
 import s from "./ProfileHeader.module.css";
 import { ReactFitty } from "react-fitty";
 import { usePageContext } from "../../context/PageProvider";
-import { CalendarDays, Link, MapPin, Users2 } from "lucide-react";
+import { CalendarDays, GraduationCap, Link, MapPin } from "lucide-react";
 
 export default function ProfileHeader({
   isModalOpen,
@@ -142,10 +142,10 @@ function BioDetails() {
         <span>U of British Columbia</span>
       </div>
       <div className="flex items-center gap-x-[5px] opacity-[50%]">
-        <CalendarDays className="size-[1.3rem]" /> <span>3rd Year</span>
+        <CalendarDays className="size-[1.3rem]" /> <span>4th Year</span>
       </div>
       <div className="flex items-center gap-x-[5px] opacity-[50%]">
-        <Users2 className="size-[1.3rem]" /> <span>Coop</span>
+        <GraduationCap className="size-[1.3rem]" /> <span>CS</span>
       </div>
       <div className="flex items-center gap-x-[5px]">
         <Link className="size-[1.2rem] opacity-[50%]" />

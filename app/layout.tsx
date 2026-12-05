@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "mweng.dev",
+  title: "Maggie Weng",
   description: "Personal website - Maggie Weng",
 };
 

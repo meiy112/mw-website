@@ -4,7 +4,9 @@ import ParallaxCard from "../misc/ParallaxCard/ParallaxCard";
 import s from "./Post.module.css";
 import { Tag } from "../misc/Tag";
 import VerifiedIcon from "@/app/assets/svg/verified";
+import type { PostMedia } from "@/app/interfaces/Thread";
 import ImageLoader from "../misc/ImageLoader";
+import PostVideoPlayer from "./PostVideoPlayer";
 import {
   BarChart3,
   Heart,
@@ -21,6 +23,7 @@ export default function Post({
   title,
   typeOf,
   body,
+  media,
   image,
   link,
   anchor,
@@ -30,6 +33,7 @@ export default function Post({
   imageHash,
   imageWidth,
   imageHeight,
+  isMediaExpanded = false,
 }: {
   postKey: string;
   isPinned: boolean;
@@ -37,16 +41,30 @@ export default function Post({
   title: string;
   typeOf: string[];
   body: React.ReactNode[];
+  media?: PostMedia;
   image?: string;
   link?: string;
   anchor?: string;
-  onClick: (image: string, url?: string, anchor?: string) => void;
+  onClick: (media: PostMedia, title: string, url?: string, anchor?: string) => void;
   post?: string;
   imageDescription?: string;
   imageHash?: string;
   imageWidth?: number;
   imageHeight?: number;
+  isMediaExpanded?: boolean;
 }) {
+  const cover: PostMedia | undefined =
+    media ??
+    (image && imageHash && imageWidth && imageHeight
+      ? {
+          type: "image",
+          src: image,
+          width: imageWidth,
+          height: imageHeight,
+          blurhash: imageHash,
+        }
+      : undefined);
+
   return (
     <motion.div className="mb-[3vh] flex flex-col rounded-[20px] p-[1em] select-none">
       {isPinned ? <PostPin /> : null}
@@ -61,21 +79,35 @@ export default function Post({
           <Body body={body} />
           <div className={`flex items-center justify-center cursor-pointer`}>
             {post && <ParallaxCard post={post} />}
-            {image && imageHash && imageWidth && imageHeight && (
+            {cover && (
               <motion.div
                 className={`${s.imageContainer} relative w-[100%] rounded-[12px] overflow-hidden`}
-                style={{ aspectRatio: imageWidth / imageHeight }}
-                onClick={() => onClick(image, link, anchor)}
-                layoutId={`image-modal-${image}`}
+                style={{ aspectRatio: cover.width / cover.height }}
+                layoutId={`post-media-${cover.src}`}
               >
                 <div className={`${s.image} absolute inset-0`}>
-                  <ImageLoader
-                    imageUrl={image}
-                    blurhash={imageHash}
-                    width={imageWidth}
-                    height={imageHeight}
-                  />
+                  {cover.type === "image" ? (
+                    <ImageLoader
+                      imageUrl={cover.src}
+                      blurhash={cover.blurhash}
+                      width={cover.width}
+                      height={cover.height}
+                    />
+                  ) : (
+                    <PostVideoPlayer
+                      key={cover.src}
+                      media={cover}
+                      label={title}
+                      paused={isMediaExpanded}
+                    />
+                  )}
                 </div>
+                <button
+                  type="button"
+                  className="absolute inset-0 cursor-pointer"
+                  aria-label={`Expand ${title}`}
+                  onClick={() => onClick(cover, title, link, anchor)}
+                />
               </motion.div>
             )}
           </div>
