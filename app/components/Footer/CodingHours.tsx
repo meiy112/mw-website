@@ -15,9 +15,8 @@ const CodingHours = () => {
   }, []);
 
   const isLoading = codingHours === undefined;
-  const todayMinutes = codingHours?.[codingHours.length - 1]?.minutes;
-  const isUnavailable = !isLoading && todayMinutes == null;
-  const displayedMinutes = todayMinutes ?? 0;
+  const isUnavailable = codingHours === null;
+  const todayMinutes = codingHours?.[codingHours.length - 1]?.minutes ?? 0;
   const today = new Date();
   const chartData = isUnavailable
     ? Array.from({ length: 7 }, (_, index) => ({
@@ -34,7 +33,7 @@ const CodingHours = () => {
       <div className={s.dailyTime}>
         {isLoading
           ? "Loading..."
-          : `${Math.floor(displayedMinutes / 60)} hr ${displayedMinutes % 60} min`}
+          : `${Math.floor(todayMinutes / 60)} hr ${todayMinutes % 60} min`}
       </div>
       <div className="mb-[-1.5em] mt-[1em]">
         <AreaChart
