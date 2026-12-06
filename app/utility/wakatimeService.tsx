@@ -2,7 +2,7 @@ import { format, subDays } from "date-fns";
 
 export type CodingDay = {
   day: string;
-  minutes: number | null;
+  minutes: number;
 };
 
 type CodingTotal = { date: string; seconds: number };
@@ -24,7 +24,7 @@ export async function fetchWeeklyCodingTime(): Promise<CodingDay[] | null> {
 
       return {
         day: format(date, "EEE"),
-        minutes: seconds === undefined ? null : Math.ceil(seconds / 60),
+        minutes: Math.ceil((seconds ?? 0) / 60),
       };
     });
   } catch {

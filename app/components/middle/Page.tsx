@@ -1,11 +1,12 @@
-import { PostData } from "@/app/interfaces/Thread";
+import type { PostData, PostMedia } from "@/app/interfaces/Thread";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import Post from "./Post";
-import ImageModal from "./imageModal/ImageModal";
+import MediaModal from "./MediaModal";
 
-type modalData = {
-  image: string;
+type ModalData = {
+  media: PostMedia;
+  title: string;
   url?: string;
   anchor?: string;
 };
@@ -17,7 +18,7 @@ export default function Page({
   pageContent: PostData[];
   pageName: string;
 }) {
-  const [modalData, setModalData] = useState<modalData | null>(null);
+  const [modalData, setModalData] = useState<ModalData | null>(null);
 
   const closeModal = () => {
     setModalData(null);
@@ -36,17 +37,12 @@ export default function Page({
   // }, [modalData]);
 
   const onSetModalDataClick = (
-    image: string,
+    media: PostMedia,
+    title: string,
     url?: string,
     anchor?: string
   ) => {
-    const newData = {
-      image: image,
-      url: url,
-      anchor: anchor,
-    };
-
-    setModalData(newData);
+    setModalData({ media, title, url, anchor });
   };
 
   return (
@@ -66,6 +62,7 @@ export default function Page({
           title={post.title}
           typeOf={post.typeOf}
           body={post.body}
+          media={post.media}
           image={post.image}
           anchor={post.anchor}
           link={post.link}
@@ -74,6 +71,7 @@ export default function Page({
           imageHash={post.imageHash}
           imageWidth={post.imageWidth}
           imageHeight={post.imageHeight}
+          isMediaExpanded={modalData !== null}
         />
       ))}
 
@@ -110,10 +108,9 @@ export default function Page({
 
         {/* Modal content */}
         {modalData !== null && (
-          <ImageModal
-            image={modalData.image}
-            url={modalData.url}
-            anchor={modalData.anchor}
+          <MediaModal
+            key="media-modal"
+            {...modalData}
             closeModal={closeModal}
           />
         )}

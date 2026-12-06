@@ -1,13 +1,17 @@
+import type { PostMedia } from "@/app/interfaces/Thread";
 import { motion } from "framer-motion";
 import { Link, X } from "lucide-react";
+import PostVideoPlayer from "./PostVideoPlayer";
 
-const ImageModal = ({
-  image,
+const MediaModal = ({
+  media,
+  title,
   url,
   anchor,
   closeModal,
 }: {
-  image: string;
+  media: PostMedia;
+  title: string;
   url?: string;
   anchor?: string;
   closeModal: () => void;
@@ -17,16 +21,24 @@ const ImageModal = ({
       <div className="w-[60%]">
         <div className="relative flex flex-col gap-y-[1em] items-end">
           <motion.div
-            className="p-[0.5em] glass-container-2 rounded-[18px]"
-            layoutId={`image-modal-${image}`}
+            className={`relative p-[0.5em] glass-container-2 rounded-[18px] ${
+              media.type === "video" ? "w-full" : ""
+            }`}
+            layoutId={`post-media-${media.src}`}
           >
-            <div
-              className={`absolute opacity-[0.4] right-[1em] top-[1em] bg-black rounded-[50%] cursor-pointer p-[0.2em]`}
+            <button
+              type="button"
+              aria-label="Close expanded media"
+              className="absolute z-10 opacity-[0.4] right-[1em] top-[1em] bg-black rounded-[50%] cursor-pointer p-[0.2em]"
               onClick={closeModal}
             >
               <X size={20} />
-            </div>
-            <img className="rounded-[12px]" src={image} alt={image} />
+            </button>
+            {media.type === "video" ? (
+              <PostVideoPlayer media={media} label={title} controls />
+            ) : (
+              <img className="rounded-[12px]" src={media.src} alt={title} />
+            )}
           </motion.div>
           {url ? (
             <motion.div
@@ -48,4 +60,4 @@ const ImageModal = ({
   );
 };
 
-export default ImageModal;
+export default MediaModal;

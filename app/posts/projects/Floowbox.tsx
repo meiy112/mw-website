@@ -6,18 +6,19 @@ export const Floowbox: PostData = {
   title: "Floowbox",
   typeOf: ["Web App", "Hackathon"],
   body: [
-    <p key="body0">A no-code AI application builder.</p>,
+    <p key="body0">
+      A project that was cold-emailed to the founder of Gumloop &#40;YC
+      W24&#41;. In exchange, I got a cool ass internship.
+    </p>,
     <p key="body1">
-      <span className="--text-dim">
-        Floowbox is a no-code platform that lets users create full-stack AI
-        apps, and was built with{" "}
-      </span>
-      <span>Next.js, Flask, and React Flow</span>{" "}
-      <span className="--text-dim">
-        in just 24 hours (*23 hours thanks to daylight savings) during the cmd-f
-        hackathon. It features integration with models from
-      </span>
-      <span> OpenAI, Gemini, Hugging Face and Cloudflare. </span>
+      <span className="--text-dim">Check out the demo video </span>
+      <a
+        href="https://youtu.be/jbFq07nRdTk?si=_Z2ldG0AVJTaxirB"
+        className="underline underline-offset-2 opacity-[0.65] transition-opacity hover:opacity-100 focus-visible:opacity-100"
+      >
+        here
+      </a>
+      <span className="--text-dim">.</span>
     </p>,
   ],
   image: "/images/Projects/floowbox/floowbox.webp",

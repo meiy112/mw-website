@@ -9,8 +9,8 @@ export const AboutContent: PostData[] = [
     typeOf: ["About Me"],
     body: [
       <div key={0}>
-        I&#39;m a CS student with a computer and a passion for ducks. More
-        importantly, I can name all 1025 pokemon from memory.
+        I&#39;m a CS student who secretly likes product design a little bit
+        more. More importantly, I can name all 1025 pokemon from memory.
       </div>,
       // <p key={1}>
       //   <span className="opacity-[0.5]">Check out </span>
@@ -27,7 +27,7 @@ export const AboutContent: PostData[] = [
       //     if you have any questions or want to connect!
       //   </span>
       // </p>,
-      <div key={2} className="--text-dim">
+      <div key={1} className="--text-dim">
         I&rsquo;m joining Notion&rsquo;s SF HQ this winter as a software
         engineer intern.
       </div>,
